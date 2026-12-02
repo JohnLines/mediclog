@@ -192,6 +192,7 @@ public class History extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBarInsets.apply(this);
         setContentView(R.layout.history_layout);
 
         SharedPreferences sharedPref = getSharedPreferences("org.paladyn.mediclog_preferences", MODE_PRIVATE);

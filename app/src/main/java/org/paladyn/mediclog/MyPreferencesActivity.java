@@ -28,6 +28,7 @@ public class MyPreferencesActivity extends PreferenceActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBarInsets.apply(this);
 
         // Try to hide historyLength, as it can not be altered just now
         // This can not be done within onCreate as the preferences are not available yet

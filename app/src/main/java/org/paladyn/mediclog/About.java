@@ -32,6 +32,7 @@ public class About extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBarInsets.apply(this);
         setContentView(R.layout.about_layout);
 
         String versionName = "";
