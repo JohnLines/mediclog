@@ -31,6 +31,7 @@ public class DisplayPrivacy extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBarInsets.apply(this);
         setContentView(R.layout.privacy_layout);
 
         if (BuildConfig.DEBUG) {
