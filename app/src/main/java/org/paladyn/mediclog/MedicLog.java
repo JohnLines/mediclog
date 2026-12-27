@@ -170,35 +170,16 @@ public class MedicLog {
         // return the first line from the HistoryBuffer,
 
         histBuffMaxReadIndex = numRecsReadFromFile + numRecsAppendedToFile - 1;
-
-        //Log.d("mediclog", "getHistoryBufferFirstLine index is now " + histBuffReadIndex + " MaxReadIndex is " + histBuffMaxReadIndex + " Index is " + histBuffIndex);
-        // wrap round if needed
-        // If the history Buffer is full then set the histBuffReadIndex to the HistBuffIndex, as HistBuffIndex has already wrapped
-
-        if (histBuffMaxReadIndex > maxHistBuffLen) {
-            histBuffReadIndex = histBuffIndex;
-            // Sanity check
-            if  (histBuffReadIndex > maxHistBuffLen) { histBuffReadIndex = 0 ; }
-            //Log.d("mediclog", "Reset histBuffReadIndex to HistBuffIndex " + histBuffReadIndex);
-        }
-        histBuffFirstReadIndex = histBuffReadIndex;
-
-        char[] histBuffLine = historyBuffer[histBuffReadIndex];
-
-        String line = String.valueOf(histBuffLine);
-
-        // if we have hit the number of records in the buffer, return null
-        if (histBuffReadIndex == histBuffMaxReadIndex) {
+        // The last index is inclusive. Zero means there is one entry to show.
+        if (histBuffMaxReadIndex < 0) {
             return null;
         }
 
-        histBuffReadIndex++;
-
-        // wrap round if needed
-        if (histBuffReadIndex > maxHistBuffLen) {
-            histBuffReadIndex = 0;
-        }
-
+        // Once full, the next write slot holds the oldest retained entry.
+        histBuffReadIndex = histBuffMaxReadIndex >= maxHistBuffLen - 1 ? histBuffIndex : 0;
+        histBuffFirstReadIndex = histBuffReadIndex;
+        String line = String.valueOf(historyBuffer[histBuffReadIndex]);
+        histBuffReadIndex = (histBuffReadIndex + 1) % maxHistBuffLen;
         return line;
     }
 

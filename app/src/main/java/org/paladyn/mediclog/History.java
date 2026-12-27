@@ -65,7 +65,8 @@ public class History extends Activity {
             // Log.d("mediclog", "History - first line *" + line + "*");
             while (line != null) {
 
-                String[] values = line.split(",");
+                // The final field contains free text and may itself include commas.
+                String[] values = line.split(",", 8);
                 if (values.length == 1) {
                     sb.append("Something has gone wrong - line is ").append(line);
                     historyTextView.setText(sb);
