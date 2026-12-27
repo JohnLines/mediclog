@@ -196,9 +196,6 @@ public class MainActivity extends Activity {
                     lastline = line;
 
                     MedicLog.getInstance(getApplicationContext()).incNumRecsReadFromFile();
-                    if (BuildConfig.DEBUG) {
-                        Log.d("mediclog", "Read line " + line);
-                    }
                     // save the line in the history buffer
                     MedicLog.getInstance(getApplicationContext()).putHistoryBuffer(line);
                     // increment the read index
@@ -534,9 +531,6 @@ public class MainActivity extends Activity {
             if (! pO2AStr.isEmpty()) {
                 extraString.append(":OA " + pO2AStr);
             }
-            if (BuildConfig.DEBUG) {
-                Log.d("mediclog", "Save - extraString is " + extraString);
-            }
 
             updateDisplayedDate();
 
@@ -667,24 +661,16 @@ public class MainActivity extends Activity {
                     }
                     Integer numRead = 0;
                     String line = MedicLog.getInstance(getApplicationContext()).getHistoryBufferFirstLine();
-                    // Log.d("mediclog", "History - first line *" + line + "*");
                     numRead = numRead + 1;
-                    if (BuildConfig.DEBUG) {
-                        Log.d("mediclog", "Truncate - r 1st line *"+ line + "*");
-                    }
                     FileOutputStream fOut = new FileOutputStream(file, true);
                     OutputStreamWriter osw = new
                             OutputStreamWriter(fOut);
                     BufferedWriter fbw = new BufferedWriter(osw);
                     while (line != null) {
                         // remove null characters from line
-                        line.replace("\u0000", "");
-                        fbw.write(line);
+                        fbw.write(line.replace("\u0000", ""));
                         fbw.newLine();
                         line = MedicLog.getInstance(getApplicationContext()).getHistoryBufferNextLine();
-                        if (BuildConfig.DEBUG) {
-                            Log.d("mediclog", "Truncate - r line *"+ line + "*");
-                        }
                         if (line != null ) {numRead = numRead + 1; }
                     }
                     fbw.flush();
